@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a081c"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+    <linearGradient id="sun5" x1="640" y1="120" x2="640" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="420" fill="url(#sky5)"/>
+  <circle cx="640" cy="270" r="145" fill="url(#sun5)"/>
+  <rect y="420" width="1280" height="300" fill="#090717"/>
+  <g stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2.5">
+    <path d="M0 450h1280M0 495h1280M0 555h1280M0 630h1280"/>
+    <path d="M640 420 L80 720 M640 420 L340 720 M640 420 L540 720 M640 420 L740 720 M640 420 L940 720 M640 420 L1200 720"/>
+  </g>
+  <path d="M0 420 L110 420 L110 310 L190 310 L190 420 L270 420 L270 250 L355 250 L355 420 L930 420 L930 270 L1020 270 L1020 420 L1100 420 L1100 330 L1185 330 L1185 420 L1280 420" fill="#090717"/>
+  <circle cx="640" cy="270" r="205" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="12 10"/>
+</svg>

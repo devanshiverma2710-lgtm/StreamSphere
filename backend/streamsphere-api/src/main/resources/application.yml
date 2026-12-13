@@ -1,0 +1,93 @@
+spring:
+  application:
+    name: streamsphere-backend
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    fail-on-missing-locations: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+streamsphere:
+  security:
+    cors:
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+    auth:
+      max-failed-attempts: ${AUTH_MAX_FAILED_ATTEMPTS:5}
+      lockout-duration: ${AUTH_LOCKOUT_DURATION:PT15M}
+    jwt:
+      issuer: ${JWT_ISSUER:streamsphere-api}
+      audience: ${JWT_AUDIENCE:streamsphere-web}
+      access-token-ttl: ${JWT_ACCESS_TTL:PT15M}
+      allow-ephemeral-dev-key: false
+      active-key-id: ${JWT_ACTIVE_KID:}
+      active-private-key-pem: ${JWT_ACTIVE_PRIVATE_KEY:}
+      active-public-key-pem: ${JWT_ACTIVE_PUBLIC_KEY:}
+    refresh-token:
+      cookie-name: ${REFRESH_COOKIE_NAME:ss_refresh}
+      cookie-path: /api/v1/auth
+      cookie-secure: ${REFRESH_COOKIE_SECURE:true}
+      same-site: ${REFRESH_COOKIE_SAME_SITE:Lax}
+      ttl: ${REFRESH_TOKEN_TTL:PT336H}
+      csrf-cookie-name: ${CSRF_COOKIE_NAME:__Host-ss_csrf}
+      csrf-header-name: ${CSRF_HEADER_NAME:X-CSRF-TOKEN}
+      require-origin-validation: ${REFRESH_REQUIRE_ORIGIN_VALIDATION:true}
+    oauth2:
+      state-encryption-secret: ${OAUTH_STATE_SECRET:}
+      allow-ephemeral-dev-key: false
+      state-ttl: ${OAUTH_STATE_TTL:PT5M}
+      state-cookie-name: ${OAUTH_STATE_COOKIE_NAME:__Host-ss_oauth_state}
+      state-cookie-secure: ${OAUTH_STATE_COOKIE_SECURE:true}
+      frontend-success-uri: ${OAUTH_FRONTEND_SUCCESS_URI:http://localhost:3000/auth/oauth/callback}
+      frontend-error-uri: ${OAUTH_FRONTEND_ERROR_URI:http://localhost:3000/auth/oauth/callback}
+      frontend-link-success-uri: ${OAUTH_FRONTEND_LINK_SUCCESS_URI:http://localhost:3000/profile}
+  storage:
+    s3:
+      bucket: ${S3_MEDIA_BUCKET:}
+      region: ${S3_REGION:us-east-1}
+      endpoint-override: ${S3_ENDPOINT_OVERRIDE:}
+      path-style-access-enabled: ${S3_PATH_STYLE_ACCESS:false}
+      presigned-url-expiration: ${S3_PRESIGNED_URL_EXPIRATION:PT10M}
+      max-video-upload-bytes: ${S3_MAX_VIDEO_UPLOAD_BYTES:2147483648}
+      max-thumbnail-upload-bytes: ${S3_MAX_THUMBNAIL_UPLOAD_BYTES:10485760}
+      multipart-threshold-bytes: ${S3_MULTIPART_THRESHOLD_BYTES:104857600}
+      multipart-part-size-bytes: ${S3_MULTIPART_PART_SIZE_BYTES:10485760}
+      allowed-video-mime-types:
+        - video/mp4
+        - video/webm
+        - video/quicktime
+      allowed-thumbnail-mime-types:
+        - image/jpeg
+        - image/png
+        - image/webp
+      connection-timeout: ${S3_CONNECTION_TIMEOUT:PT5S}
+      socket-timeout: ${S3_SOCKET_TIMEOUT:PT15S}
+      api-call-attempt-timeout: ${S3_API_ATTEMPT_TIMEOUT:PT15S}
+      api-call-timeout: ${S3_API_CALL_TIMEOUT:PT30S}
+    multipart:
+      max-active-sessions-per-user: ${MULTIPART_MAX_ACTIVE_SESSIONS_PER_USER:5}
+      max-part-urls-per-request: ${MULTIPART_MAX_PART_URLS_PER_REQUEST:50}
+      session-expiration: ${MULTIPART_SESSION_EXPIRATION:PT24H}
+      stale-initiating-threshold: ${MULTIPART_STALE_INITIATING_THRESHOLD:PT2M}
+      stale-aborting-threshold: ${MULTIPART_STALE_ABORTING_THRESHOLD:PT30S}
+      completion-lease-duration: ${MULTIPART_COMPLETION_LEASE_DURATION:PT60S}
+      reconciliation-batch-size: ${MULTIPART_RECONCILIATION_BATCH_SIZE:25}
+      reconciliation-fixed-delay: ${MULTIPART_RECONCILIATION_FIXED_DELAY:PT30S}
+      reconciliation:
+        enabled: ${MULTIPART_RECONCILIATION_ENABLED:true}

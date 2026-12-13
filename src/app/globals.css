@@ -1,26 +1,166 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   1. Centralized Design Tokens (:root)
+   Single source of truth for StreamSphere's dark-first visual palette and
+   layout dimensions. Defining raw CSS variables here lets both Tailwind
+   utilities and native CSS rules (scrollbars, focus rings) share values.
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Surface Elevation Hierarchy */
+  --surface-base: #090b10;
+  --surface-elevated: #11141c;
+  --surface-card: #161a24;
+  --surface-hover: #1e2432;
+  --surface-active: #262d3f;
+
+  /* Typography Contrast Scale */
+  --text-primary: #f3f5f9;
+  --text-secondary: #a1abbe;
+  --text-muted: #6c768b;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Brand & Status Accents */
+  --accent-primary: #6366f1;
+  --accent-primary-hover: #7c7ff6;
+  --accent-secondary: #22d3ee;
+  --accent-live: #f43f5e;
+
+  /* Shell Layout Dimensions */
+  --navbar-height: 4rem;
+  --sidebar-width: 15rem;
+  --sidebar-collapsed-width: 4.5rem;
 }
 
+/* ==========================================================================
+   2. Tailwind CSS v4 Theme Mapping (@theme inline)
+   Registers custom tokens directly into Tailwind's compiler so utilities like
+   `bg-surface-card`, `text-text-secondary`, `border-border-subtle`,
+   `font-sans`, `font-mono`, `h-navbar`, and `w-sidebar` work seamlessly.
+   `inline` instructs Tailwind to resolve variables dynamically via CSS vars.
+   ========================================================================== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-surface-base: var(--surface-base);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-card: var(--surface-card);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-primary-hover: var(--accent-primary-hover);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-live: var(--accent-live);
+
+  /* Typography */
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout Spacing Tokens */
+  --spacing-navbar: var(--navbar-height);
+  --spacing-sidebar: var(--sidebar-width);
+  --spacing-sidebar-collapsed: var(--sidebar-collapsed-width);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ==========================================================================
+   3. Base Layer Defaults & Accessibility
+   Establishes dark canvas defaults, crisp font rendering, accessible keyboard
+   focus indicators, and subtle dark scrollbars across desktop and mobile.
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--surface-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.35);
+    color: var(--text-primary);
+  }
+
+  /* Visible focus rings for keyboard navigation only (not mouse clicks) */
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  /* Subtle dark scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.24);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   4. Reusable Custom Utilities (@utility)
+   Minimal Tailwind v4 utilities for recurring streaming-UI patterns.
+   ========================================================================== */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility tabular-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   5. Reduced Motion Accessibility
+   Respects user OS preference to disable non-essential motion and smooth
+   scroll transitions across the entire interface.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

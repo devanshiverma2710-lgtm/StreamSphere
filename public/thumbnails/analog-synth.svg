@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#190b16"/>
+      <stop offset="50%" stop-color="#2a1124"/>
+      <stop offset="100%" stop-color="#120b18"/>
+    </linearGradient>
+    <linearGradient id="wave4" x1="120" y1="360" x2="1160" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg4)"/>
+  <circle cx="640" cy="360" r="290" fill="#fb7185" fill-opacity="0.12"/>
+  <path d="M80 360 Q180 180 280 360 T480 360 T680 360 T880 360 T1080 360 T1200 360" stroke="url(#wave4)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M80 360 Q180 510 280 360 T480 360 T680 360 T880 360 T1080 360 T1200 360" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="#ffffff" stroke-opacity="0.2" stroke-width="2">
+    <circle cx="240" cy="560" r="46"/><circle cx="400" cy="560" r="46"/><circle cx="880" cy="560" r="46"/><circle cx="1040" cy="560" r="46"/>
+  </g>
+  <path d="M240 560 L268 532 M400 560 L400 518 M880 560 L912 586 M1040 560 L1012 532" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/>
+</svg>

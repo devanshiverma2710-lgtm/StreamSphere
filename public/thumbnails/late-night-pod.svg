@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="podGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(640 330) scale(440)">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#b45309" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0b0c12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#0b0c12"/>
+  <rect width="1280" height="720" fill="url(#podGlow)"/>
+  <circle cx="640" cy="310" r="185" stroke="#fbbf24" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="640" cy="310" r="265" stroke="#fbbf24" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="580" y="160" width="120" height="220" rx="60" fill="#1e2230" stroke="#fbbf24" stroke-width="5"/>
+  <path d="M540 315 a100 100 0 0 0 200 0" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <path d="M640 415 V520 M565 520 H715" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#f59e0b" stroke-width="6" stroke-linecap="round" opacity="0.7">
+    <path d="M240 360 v-50 M270 380 v-90 M300 350 v-30 M330 390 v-110"/>
+    <path d="M950 390 v-110 M980 350 v-30 M1010 380 v-90 M1040 360 v-50"/>
+  </g>
+</svg>

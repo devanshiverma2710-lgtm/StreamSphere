@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="die6" x1="440" y1="160" x2="840" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg6)"/>
+  <g stroke="#334155" stroke-width="4">
+    <path d="M440 240 H180 M440 310 H120 M440 410 H120 M440 480 H180"/>
+    <path d="M840 240 H1100 M840 310 H1160 M840 410 H1160 M840 480 H1100"/>
+    <path d="M520 160 V50 M600 160 V30 M680 160 V30 M760 160 V50"/>
+    <path d="M520 560 V670 M600 560 V690 M680 560 V690 M760 560 V670"/>
+  </g>
+  <rect x="440" y="160" width="400" height="400" rx="34" fill="#0f172a" stroke="url(#die6)" stroke-width="6"/>
+  <rect x="505" y="225" width="120" height="120" rx="14" fill="#6366f1" fill-opacity="0.35" stroke="#818cf8" stroke-width="3"/>
+  <rect x="655" y="225" width="120" height="120" rx="14" fill="#10b981" fill-opacity="0.3" stroke="#34d399" stroke-width="3"/>
+  <rect x="505" y="375" width="270" height="120" rx="14" fill="#22d3ee" fill-opacity="0.2" stroke="#22d3ee" stroke-width="3"/>
+</svg>

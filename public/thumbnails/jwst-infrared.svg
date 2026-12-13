@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="nebula" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(760 340) rotate(25) scale(620 420)">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#7c3aed" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#05070e"/>
+    </radialGradient>
+    <linearGradient id="goldHex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#05070e"/>
+  <rect width="1280" height="720" fill="url(#nebula)"/>
+  <g fill="#ffffff" fill-opacity="0.8">
+    <circle cx="140" cy="110" r="2.5"/><circle cx="290" cy="190" r="1.8"/><circle cx="190" cy="480" r="3"/>
+    <circle cx="1050" cy="140" r="2.5"/><circle cx="1140" cy="420" r="2"/><circle cx="980" cy="590" r="3"/>
+    <circle cx="520" cy="95" r="2"/><circle cx="720" cy="610" r="2.2"/><circle cx="380" cy="630" r="1.6"/>
+  </g>
+  <g transform="translate(470 190)" stroke="#0f172a" stroke-width="5">
+    <polygon points="170,10 235,48 235,122 170,160 105,122 105,48" fill="url(#goldHex)"/>
+    <polygon points="240,51 305,89 305,163 240,201 175,163 175,89" fill="url(#goldHex)" fill-opacity="0.9"/>
+    <polygon points="100,51 165,89 165,163 100,201 35,163 35,89" fill="url(#goldHex)" fill-opacity="0.9"/>
+    <polygon points="170,170 235,208 235,282 170,320 105,282 105,208" fill="url(#goldHex)" fill-opacity="0.95"/>
+    <polygon points="240,130 305,168 305,242 240,280 175,242 175,168" fill="url(#goldHex)" fill-opacity="0.85"/>
+    <polygon points="100,130 165,168 165,242 100,280 35,242 35,168" fill="url(#goldHex)" fill-opacity="0.85"/>
+  </g>
+</svg>
